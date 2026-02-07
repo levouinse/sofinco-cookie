@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "Sofinco Cookie Manager",
+  "version": "1.0.0",
+  "description": "Advanced cookie manager with elegant UI, inline editing, and full control over all cookie properties",
+  "author": "levouinse",
+  "homepage_url": "https://github.com/levouinse/sofinco-cookie",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sofinco-cookie@levouinse.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "cookies",
+    "tabs",
+    "storage",
+    "clipboardWrite",
+    "<all_urls>"
+  ],
+  "content_security_policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'",
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_popup": "interface/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Sofinco Cookie Manager"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

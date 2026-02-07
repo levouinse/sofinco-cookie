@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>Sofinco Cookie Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🍪 Sofinco Cookie</h1>
+      <div class="domain" id="domain">Loading...</div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="🔍 Search cookies...">
+      <label class="toggle">
+        <input type="checkbox" id="showAll">
+        <span>All Domains</span>
+      </label>
+      <button id="themeBtn" class="icon-btn">🌙</button>
+    </div>
+
+    <div class="actions">
+      <button id="addBtn" class="btn primary">➕</button>
+      <button id="importBtn" class="btn">📥</button>
+      <button id="exportBtn" class="btn">📤</button>
+      <button id="clearBtn" class="btn danger">🗑️</button>
+    </div>
+
+    <div class="cookies" id="cookieList">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span id="count">0 cookies</span>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit Cookie</h3>
+        <button class="close" id="closeEdit">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="cookieForm">
+          <label>Name</label>
+          <input type="text" id="eName" required>
+          
+          <label>Value</label>
+          <textarea id="eValue" rows="3"></textarea>
+          
+          <label>Domain</label>
+          <input type="text" id="eDomain">
+          
+          <label>Path</label>
+          <input type="text" id="ePath" value="/">
+          
+          <label>Expires</label>
+          <input type="datetime-local" id="eExpires">
+          
+          <label>SameSite</label>
+          <select id="eSameSite">
+            <option value="no_restriction">None</option>
+            <option value="lax">Lax</option>
+            <option value="strict">Strict</option>
+          </select>
+          
+          <div class="checks">
+            <label><input type="checkbox" id="eSecure"> 🔒 Secure</label>
+            <label><input type="checkbox" id="eHttpOnly"> 🚫 HttpOnly</label>
+            <label><input type="checkbox" id="eHostOnly"> 🏠 HostOnly</label>
+            <label><input type="checkbox" id="eSession"> ⏱️ Session</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelEdit" class="btn">Cancel</button>
+        <button id="saveEdit" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="importModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Import Cookies</h3>
+        <button class="close" id="closeImport">✕</button>
+      </div>
+      <div class="modal-body">
+        <select id="importFormat" class="select">
+          <option value="json">JSON</option>
+          <option value="netscape">Netscape</option>
+          <option value="header">Header String</option>
+        </select>
+        <textarea id="importData" placeholder="Paste cookies..."></textarea>
+        <input type="file" id="importFile" accept=".json,.txt" style="display:none">
+        <button id="chooseFile" class="btn">📂 Choose File</button>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelImport" class="btn">Cancel</button>
+        <button id="confirmImport" class="btn primary">Import</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
